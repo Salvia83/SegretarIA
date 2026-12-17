@@ -1,0 +1,3 @@
+Nota rapida Telegram Ep. 10:
+Ricordarsi di confrontare il preventivo fotovoltaico SolarTech Italia (11.400 euro) con le regole sul portale ufficiale Python:
+https://docs.python.org/3/

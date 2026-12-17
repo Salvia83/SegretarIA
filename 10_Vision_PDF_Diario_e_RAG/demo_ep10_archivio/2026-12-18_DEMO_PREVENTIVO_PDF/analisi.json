@@ -1,0 +1,35 @@
+{
+  "context_type": "MEETING_LAVORO",
+  "title": "Preventivo Fotovoltaico 6 kWp + 10 kWh — SolarTech Italia (11.400 €)",
+  "executive_summary": "Preventivo SolarTech Italia Srl (rif. OFF-2026-1218) da 11.400 € IVA inclusa chiavi in mano per impianto fotovoltaico 6,09 kWp con batteria 10 kWh e garanzia 10 anni; offerta valida fino al 31 dicembre 2026.",
+  "tone_and_mood": "Professionale / Commerciale",
+  "attendees": [
+    "Luca",
+    "Ing. Marco Rinaldi"
+  ],
+  "context_sections": {
+    "decisioni_prese": "Valutare il preventivo entro la scadenza del 31/12/2026.",
+    "problemi_aperti": "Confrontare il rendimento atteso e i tempi di allaccio (3 settimane).",
+    "prossimi_passi": "Sentire l'Ing. Marco Rinaldi per conferma eventuale sopralluogo."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Preventivo SolarTech Italia))\n    Specifiche\n      6,09 kWp (14 pannelli)\n      Batteria 10 kWh\n    Costi e Scadenza\n      11.400 euro IVA incl.\n      Valido fino al 31/12/2026\n    Contatto\n      Ing. Marco Rinaldi",
+  "promises": [],
+  "tasks": [
+    {
+      "task": "Valutare e confermare preventivo fotovoltaico SolarTech Italia (11.400 €)",
+      "assignee": "Luca",
+      "priority": "alta",
+      "due_date": "2026-12-31"
+    }
+  ],
+  "shopping_list": [],
+  "location_triggers": [],
+  "calendar_events": [],
+  "credentials": [],
+  "tags": [
+    "#fotovoltaico",
+    "#preventivi",
+    "#pdf"
+  ],
+  "source_type": "pdf"
+}

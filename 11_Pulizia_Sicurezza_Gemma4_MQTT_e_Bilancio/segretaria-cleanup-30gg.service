@@ -1,0 +1,12 @@
+[Unit]
+Description=SegretarIA - Controllo Settimanale & Avviso Spazio Audio oltre 1 Anno (Episodio 11)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/segretaria-cleanup
+# Predefinito consigliato: solo avviso dopo 1 anno (365 giorni) senza cancellazione automatica.
+# Per dischi molto piccoli (32/64 GB) puoi sostituire `--days 365 --notify-telegram` con `--days 30 --apply`.
+ExecStart=/bin/bash -c '/usr/bin/python3 /root/SegretarIA/scripts/segretaria_cleanup_30gg.py --archive-dir /root/SegretarIA/2_Archivio --days 365 --stats --notify-telegram >> /var/log/segretaria_cleanup_30gg.log 2>&1'
+StandardOutput=journal
+StandardError=journal

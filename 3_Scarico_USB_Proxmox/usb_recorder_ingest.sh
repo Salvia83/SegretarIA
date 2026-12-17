@@ -58,11 +58,16 @@ done
 
 pct exec "$LXC_ID" -- chown -R root:root "$TARGET_DIR" 2>/dev/null
 
-# Aggiorna l'orologio interno del registratore (MRECSET.txt)
+# Aggiorna l'orologio interno e forza i tagli a 20 minuti (PART:2) in MRECSET.txt
 if [ -f "$MOUNT_POINT/MRECSET.txt" ]; then
     NOW_TIME=$(date '+%H:%M %Y/%m/%d')
     sed -i "s|^TIME:.*|TIME:${NOW_TIME}\r|" "$MOUNT_POINT/MRECSET.txt"
-    echo "Orologio MRECSET.txt aggiornato a: TIME:${NOW_TIME}" >> "$LOG_FILE"
+    if grep -q "^PART:" "$MOUNT_POINT/MRECSET.txt"; then
+        sed -i "s|^PART:.*|PART:2\r|" "$MOUNT_POINT/MRECSET.txt"
+    else
+        printf 'PART:2\r\n' >> "$MOUNT_POINT/MRECSET.txt"
+    fi
+    echo "MRECSET.txt aggiornato: TIME:${NOW_TIME} | PART:2 (20 min)" >> "$LOG_FILE"
 fi
 
 sync

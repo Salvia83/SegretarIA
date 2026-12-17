@@ -1,0 +1,42 @@
+{
+  "context_type": "MEMO_PERSONALE",
+  "title": "Locandina: Sagra della Salamella & Vini d'Oltrepo'",
+  "executive_summary": "Locandina della Sagra della Salamella & Vini d'Oltrepo' in programma sabato 19 dicembre 2026 dalle 19:30 alle 23:30 in Piazza Castello a Stradella (PV), con ingresso libero e stand coperti.",
+  "tone_and_mood": "Informativo / Festivo",
+  "attendees": [
+    "Luca"
+  ],
+  "context_sections": {
+    "riflessione": "Evento locale estratto direttamente da locandina fotografata e pronto per essere inviato a Google Calendar.",
+    "punti_focali": "Sabato 19 dicembre 2026, ore 19:30, Piazza Castello a Stradella, ingresso libero."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Sagra della Salamella))\n    Quando\n      Sabato 19 Dicembre 2026\n      19:30 - 23:30\n    Dove\n      Piazza Castello, Stradella PV\n    Dettagli\n      Vini d'Oltrepo'\n      Ingresso libero",
+  "promises": [],
+  "tasks": [
+    {
+      "task": "Valutare di passare alla Sagra della Salamella sabato sera",
+      "assignee": "Luca",
+      "priority": "bassa",
+      "due_date": "2026-12-19"
+    }
+  ],
+  "shopping_list": [],
+  "location_triggers": [],
+  "calendar_events": [
+    {
+      "title": "Sagra della Salamella & Vini d'Oltrepo'",
+      "datetime_text": "2026-12-19 19:30",
+      "location": "Piazza Castello, Stradella (PV)",
+      "description": "Stand coperti e riscaldati, degustazione vini locali, ingresso libero."
+    }
+  ],
+  "credentials": [],
+  "tags": [
+    "#eventi",
+    "#stradella",
+    "#ocr"
+  ],
+  "source_type": "image",
+  "capture_datetime": "2026-12-18 11:20:00",
+  "vision_category": "LOCANDINA_EVENTO"
+}

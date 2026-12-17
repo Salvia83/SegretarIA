@@ -1,0 +1,25 @@
+======================================================================
+🎙️ SEGRETARIA - TRASCRIZIONE AUDIO LOCALE & RICONOSCIMENTO VOCALE
+======================================================================
+📁 File originale: R20261201_140000.mp3
+⏱️ Durata totale : 20:00
+🗣️ Tempo parlato  : 17:42
+----------------------------------------------------------------------
+📊 BILANCIO DEI PARTECIPANTI (% TEMPO PARLATO):
+  • Luca            : 09:10 ( 51.8%)  [██████████░░░░░░░░░░]
+  • Marco           : 08:32 ( 48.2%)  [█████████░░░░░░░░░░░]
+======================================================================
+
+📝 TRASCRIZIONE DETTAGLIATA:
+
+[00:05 -> 00:24] [Luca]: Sto iniziando la chiamata tecnica con Marco di Solartec per chiudere il preventivo dell'impianto fotovoltaico e pianificare la manutenzione del nodo prosmox.
+
+[00:25 -> 01:12] [Marco]: Ciao Luca, ho visto lo schema dell'inverter. Secondo me conviene vederci direttamente in sede da noi martedì 8 dicembre 2026 alle 10:00 per controllare le stringhe e i pannelli.
+
+[01:14 -> 02:05] [Luca]: Perfetto, segnami pure quell'appuntamento da Solartec. Ti prometto che entro giovedì sera ti mando via mail lo schema elettrico aggiornato firmato dal tecnico.
+
+[05:30 -> 06:18] [Marco]: Ricordati anche di verificare le porte del router fritz box prima del collaudo finale e di preparare la checklist per l'elettricista.
+
+[18:45 -> 19:30] [Luca]: Ottimo. E venerdì 11 dicembre 2026 alle 15:30 fissiamo anche il sopralluogo col geometra per la pratica comunale. Prometto anche a Giulia che le invio copia del preventivo appena lo chiudiamo.
+
+[19:32 -> 19:59] [Marco]: Aspetta che si sta per chiudere il blocco da venti minuti, continuiamo subito sullo spezzone dopo con i dettagli della batteria...

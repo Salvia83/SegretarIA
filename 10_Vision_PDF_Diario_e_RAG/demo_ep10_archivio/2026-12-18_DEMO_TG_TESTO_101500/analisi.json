@@ -1,0 +1,32 @@
+{
+  "context_type": "MEMO_PERSONALE",
+  "title": "Appunto Telegram: Confronto SolarTech & Documentazione Python",
+  "executive_summary": "Nota testuale rapida inviata al Bot Telegram (elaborata direttamente da Ollama saltando Whisper) con promemoria sul preventivo fotovoltaico e link alla documentazione Python.",
+  "tone_and_mood": "Operativo / Veloce",
+  "attendees": [
+    "Luca"
+  ],
+  "context_sections": {
+    "riflessione": "Ingestione testuale istantanea da Telegram senza passare dalla coda audio.",
+    "punti_focali": "Confronto preventivo SolarTech 11.400 € e docs Python."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Nota Telegram))\n    Whisper Saltato\n      Ingestione Testo\n    Riferimenti\n      SolarTech 11.400\n      Python 3 Docs",
+  "promises": [],
+  "tasks": [
+    {
+      "task": "Verificare requisiti impianto SolarTech prima della scadenza",
+      "assignee": "Luca",
+      "priority": "media",
+      "due_date": "2026-12-28"
+    }
+  ],
+  "shopping_list": [],
+  "location_triggers": [],
+  "calendar_events": [],
+  "credentials": [],
+  "tags": [
+    "#telegram",
+    "#appunti"
+  ],
+  "source_type": "text_link"
+}

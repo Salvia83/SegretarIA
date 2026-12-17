@@ -1,0 +1,68 @@
+{
+  "context_type": "MEETING_LAVORO",
+  "title": "Riunione Tecnica Solartec: Preventivo Fotovoltaico e Nodo Proxmox",
+  "executive_summary": "Chiamata operativa tra Luca e Marco (Solartec) per definire il preventivo dell'impianto fotovoltaico e pianificare le verifiche di rete sul server prosmox e sul router fritz box. Fissati due appuntamenti in calendario per l'8 e l'11 dicembre 2026.",
+  "tone_and_mood": "Professionale e collaborativo",
+  "attendees": [
+    "Luca",
+    "Marco (Solartec)"
+  ],
+  "context_sections": {
+    "decisioni_prese": "Fissato incontro tecnico in sede l'8 dicembre alle 10:00 e sopralluogo con il geometra l'11 dicembre alle 15:30.",
+    "problemi_aperti": "Verificare le regole porte sul router prima del collaudo finale.",
+    "prossimi_passi": "Invio schema elettrico aggiornato e preparazione checklist per l'elettricista."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Riunione Fotovoltaico))\n    Appuntamenti\n      8 Dic 10:00 Sede Solartec\n      11 Dic 15:30 Geometra\n    Impegni Luca\n      Schema elettrico entro giovedì\n      Copia preventivo a Giulia\n    Infrastruttura\n      Manutenzione Proxmox\n      Controllo porte router",
+  "promises": [
+    {
+      "who": "Luca",
+      "to_whom": "Marco",
+      "commitment": "Inviare via mail lo schema elettrico aggiornato firmato dal tecnico",
+      "deadline": "Giovedì 10 dicembre 2026"
+    },
+    {
+      "who": "Luca",
+      "to_whom": "Giulia",
+      "commitment": "Inviare copia del preventivo appena concluso",
+      "deadline": "Venerdì 11 dicembre 2026"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "Verificare le porte del router FRITZ!Box prima del collaudo finale",
+      "assignee": "Luca",
+      "priority": "alta",
+      "due_date": "2026-12-08"
+    },
+    {
+      "task": "Preparare la checklist tecnica per l'elettricista",
+      "assignee": "Luca",
+      "priority": "media",
+      "due_date": "2026-12-07"
+    }
+  ],
+  "shopping_list": [],
+  "location_triggers": [],
+  "calendar_events": [
+    {
+      "title": "Verifica stringhe e pannelli con Marco",
+      "datetime_text": "Martedì 8 dicembre 2026 ore 10:00",
+      "location": "Sede SolarTech Italia",
+      "description": "Controllo tecnico stringhe e chiusura preventivo fotovoltaico."
+    },
+    {
+      "title": "Sopralluogo Geometra Pratica Comunale",
+      "datetime_text": "Venerdì 11 dicembre 2026 ore 15:30",
+      "location": "Cantiere / Ufficio Tecnico",
+      "description": "Verifica pratica comunale insieme al geometra."
+    }
+  ],
+  "credentials": [],
+  "tags": [
+    "#lavoro",
+    "#fotovoltaico",
+    "#demo"
+  ],
+  "amazon_links": [],
+  "prompt_per_antigravity": ""
+}

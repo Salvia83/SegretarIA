@@ -1,0 +1,96 @@
+{
+  "_demo_ep10": true,
+  "date": "2026-12-19",
+  "timezone": "Europe/Rome",
+  "updated_at": "2026-12-19T23:50:10+01:00",
+  "calendars_checked": [
+    "Principale (DEMO)",
+    "Famiglia (DEMO)"
+  ],
+  "google_calendar": [
+    {
+      "calendar": "Famiglia (DEMO)",
+      "summary": "Sagra della Salamella & Vini d'Oltrepo'",
+      "all_day": false,
+      "start": "2026-12-19 19:30",
+      "end": "2026-12-19 23:00",
+      "location": "Piazza Castello, Stradella (PV)",
+      "description": ""
+    }
+  ],
+  "home_assistant": {
+    "presence": [
+      {
+        "state": "home",
+        "from": "00:00",
+        "to": "18:55",
+        "minutes": 1135
+      },
+      {
+        "state": "not_home",
+        "from": "18:55",
+        "to": "23:20",
+        "minutes": 265
+      },
+      {
+        "state": "home",
+        "from": "23:20",
+        "to": "23:59",
+        "minutes": 39
+      }
+    ],
+    "cities_visited": [
+      "Stradella"
+    ],
+    "stops": [
+      {
+        "from": "19:15",
+        "to": "22:55",
+        "minutes": 220,
+        "city": "Stradella",
+        "address": "Piazza Castello (Indirizzo Demo)"
+      }
+    ],
+    "garmin": {
+      "sleep_score": 84,
+      "sleep_total_min": 475,
+      "body_battery_high": 91,
+      "body_battery_low": 35,
+      "training_readiness": 82,
+      "hrv_avg_ms": 52,
+      "hrv_status": "balanced",
+      "resting_hr_bpm": 52,
+      "stress_avg": 22,
+      "steps": 14850,
+      "distance_km": 11.4,
+      "active_kcal": 620
+    },
+    "activities": [
+      {
+        "name": "Corsa Mattutina Lungo Po 8 km"
+      }
+    ],
+    "weather": {
+      "conditions": [
+        "Sereno"
+      ],
+      "temp_min_c": 1.5,
+      "temp_max_c": 10.2
+    }
+  },
+  "location_weather": [
+    {
+      "city": "Stradella",
+      "country_code": "IT",
+      "lat": 45.0785,
+      "lon": 9.3025,
+      "minutes_spent": 220,
+      "condition": "Sereno",
+      "temp_min_c": 1.5,
+      "temp_max_c": 10.2,
+      "precipitation_mm": 0.0,
+      "wind_max_kmh": 7.5,
+      "source": "open-meteo-demo"
+    }
+  ]
+}

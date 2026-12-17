@@ -1,0 +1,15 @@
+=== TRASCRIZIONE AUDIO SEGRETARIA ===
+File sorgente: DEMO_Ep08_Cantiere_Solare.mp3
+Data registrazione: 11 Novembre 2026 ore 14:30
+Durata totale: 08:45
+
+Bilancio del parlato:
+  • Luca: 04:12 (48.0%)
+  • Matteo: 02:27 (28.0%)
+  • Ciccio / Giulia: 02:06 (24.0%)
+
+[00:00 - 00:22] [Luca]: "Nota vocale veloce prima di partire: sto salendo in macchina con Matteo per andare al cantiere di Via Roma."
+[02:06 - 03:15] [Ciccio]: "Ci servono assolutamente due confezioni di fascette da elettricista resistenti UV e tre rotoli di nastro isolante autoagglomerante."
+[03:48 - 04:30] [Luca]: "Matteo, ti prometto che entro domani sera alle 19:00 ti invio via mail la scheda tecnica del nuovo inverter ibrido e il computo metrico aggiornato."
+[07:26 - 07:50] [Ciccio]: "La rete Wi-Fi provvisoria del cantiere è 'Cantiere_Solare' e la password è 'SoleEnergia2026!'."
+[07:51 - 08:15] [Luca]: "Devo ricordarmi assolutamente che quando arrivo a casa devo controllare il contatore di scambio sul posto."

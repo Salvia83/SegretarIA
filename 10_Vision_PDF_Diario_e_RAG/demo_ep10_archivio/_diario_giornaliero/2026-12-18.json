@@ -1,0 +1,137 @@
+{
+  "_demo_ep10": true,
+  "date": "2026-12-18",
+  "timezone": "Europe/Rome",
+  "updated_at": "2026-12-18T23:50:12+01:00",
+  "calendars_checked": [
+    "Principale (DEMO)",
+    "Famiglia (DEMO)"
+  ],
+  "google_calendar": [
+    {
+      "calendar": "Principale (DEMO)",
+      "summary": "Sopralluogo preventivo fotovoltaico SolarTech",
+      "all_day": false,
+      "start": "2026-12-18 14:30",
+      "end": "2026-12-18 15:30",
+      "location": "Piazza Duomo, Pavia (DEMO)",
+      "description": ""
+    },
+    {
+      "calendar": "Famiglia (DEMO)",
+      "summary": "Spesa natalizia & cantina",
+      "all_day": false,
+      "start": "2026-12-18 16:30",
+      "end": "2026-12-18 17:30",
+      "location": "Coop Stradella",
+      "description": ""
+    }
+  ],
+  "home_assistant": {
+    "presence": [
+      {
+        "state": "home",
+        "from": "00:00",
+        "to": "08:40",
+        "minutes": 520
+      },
+      {
+        "state": "not_home",
+        "from": "08:40",
+        "to": "18:15",
+        "minutes": 575
+      },
+      {
+        "state": "home",
+        "from": "18:15",
+        "to": "23:59",
+        "minutes": 344
+      }
+    ],
+    "cities_visited": [
+      "Stradella",
+      "Pavia",
+      "Milano"
+    ],
+    "stops": [
+      {
+        "from": "09:30",
+        "to": "12:15",
+        "minutes": 165,
+        "city": "Milano",
+        "address": "Zona Tortona (Indirizzo Demo)"
+      },
+      {
+        "from": "14:20",
+        "to": "15:40",
+        "minutes": 80,
+        "city": "Pavia",
+        "address": "Piazza della Vittoria (Indirizzo Demo)"
+      },
+      {
+        "from": "16:30",
+        "to": "17:15",
+        "minutes": 45,
+        "city": "Stradella",
+        "address": "Centro Commerciale Coop (Indirizzo Demo)"
+      }
+    ],
+    "garmin": {
+      "sleep_score": 81,
+      "sleep_total_min": 458,
+      "sleep_deep_min": 84,
+      "sleep_rem_min": 96,
+      "sleep_light_min": 278,
+      "body_battery_high": 86,
+      "body_battery_low": 29,
+      "training_readiness": 78,
+      "hrv_avg_ms": 48,
+      "hrv_status": "balanced",
+      "resting_hr_bpm": 53,
+      "stress_avg": 26,
+      "steps": 11420,
+      "distance_km": 8.95,
+      "active_kcal": 510
+    },
+    "activities": [
+      {
+        "name": "Stradella Camminata Veloce 45 min"
+      }
+    ],
+    "weather": {
+      "conditions": [
+        "Parzialmente nuvoloso"
+      ],
+      "temp_min_c": 3.0,
+      "temp_max_c": 9.0
+    }
+  },
+  "location_weather": [
+    {
+      "city": "Milano",
+      "country_code": "IT",
+      "lat": 45.4642,
+      "lon": 9.19,
+      "minutes_spent": 165,
+      "condition": "Pioggia debole",
+      "temp_min_c": 4.2,
+      "temp_max_c": 8.6,
+      "precipitation_mm": 3.4,
+      "wind_max_kmh": 14.5,
+      "source": "open-meteo-demo"
+    },
+    {
+      "city": "Stradella",
+      "country_code": "IT",
+      "lat": 45.0785,
+      "lon": 9.3025,
+      "minutes_spent": 145,
+      "condition": "Prevalentemente sereno",
+      "temp_min_c": 2.8,
+      "temp_max_c": 9.4,
+      "precipitation_mm": 0.0,
+      "wind_max_kmh": 9.2,
+      "source": "open-meteo-demo"
+    }
+  ]
+}

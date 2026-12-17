@@ -1,0 +1,10 @@
+[Unit]
+Description=SegretarIA - Timer Sync Home Assistant ogni 2 minuti (Episodio 8)
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=2min
+Unit=segretaria-ha-sync.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+=== TRASCRIZIONE AUDIO SEGRETARIA ===
+File sorgente: DEMO_Ep08_Casa_Spesa_Weekend.mp3
+Data registrazione: 16 Novembre 2026 ore 09:15
+Durata totale: 02:10
+
+Bilancio del parlato:
+  • Luca: 02:10 (100.0%)
+
+[00:00 - 00:40] [Luca]: "Appunto al volo prima di entrare in studio: finiti i chicchi di caffè, segna 1 chilo di caffè in grani e 4 litri di latte parzialmente scremato per il weekend."
+[00:41 - 01:30] [Luca]: "Ricordami domani mattina di chiamare l'idraulico per il controllo pressione caldaia, e su Amazon devo ricomprare il filtro HEPA di ricambio per l'aspirapolvere ciclonico."
+[01:31 - 02:10] [Luca]: "Quando arrivo a casa, ricordami di mettere in carica le batterie del trapano in garage."

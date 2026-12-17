@@ -26,6 +26,7 @@ Genera:
 """
 
 import os
+import re
 import sys
 import json
 import glob
@@ -35,7 +36,7 @@ import urllib.request
 import urllib.parse
 import urllib.error
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 
 # ==============================================================================
 # CONFIGURAZIONE PREDEFINITA & NORMALIZZAZIONE
@@ -52,10 +53,22 @@ def normalize_ollama_host(host_str):
         host_str = f"{parsed.scheme}://{parsed.hostname}:11434"
     return host_str
 
+def parse_keep_alive(value):
+    """Converte OLLAMA_KEEP_ALIVE: '0' -> int 0 (scarica subito modello/cache dalla RAM), altrimenti stringa."""
+    s = str(value).strip()
+    if s == "0":
+        return 0
+    return s or 0
+
 DEFAULT_OLLAMA_HOST = normalize_ollama_host(os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434"))
 DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")
 DEFAULT_TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "14400"))  # 4 ore default per elaborazioni notturne CPU
 DEFAULT_NUM_CTX = int(os.environ.get("OLLAMA_NUM_CTX", "16384"))
+DEFAULT_KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "0")
+DEFAULT_CONTINUITY_MAX_GAP_SEC = int(os.environ.get("OLLAMA_CONTINUITY_MAX_GAP_SEC", "90"))
+MAX_PREV_SUMMARY_CHARS = 600
+MAX_PREV_TAIL_CHARS = 1500
+MAX_PREV_TAIL_LINES = 18
 
 # Percorsi di default per SegretarIA (Linux Proxmox o macOS/Windows)
 SEARCH_ARCHIVE_DIRS = [
@@ -257,6 +270,10 @@ LINEE GUIDA CHIAVE:
    - 'amazon_links': se viene citato esplicitamente l'acquisto di qualcosa su Amazon, compila query di ricerca.
    - 'prompt_per_antigravity': se nel dialogo Luca esprime un'idea di nuova automazione o codice software per SegretarIA, formula un prompt dettagliato pronto all'uso da incollare in Antigravity/Gemini.
 
+7. CONTINUITÀ TRA SPEZZONI CONSECUTIVI:
+   - Se il messaggio utente contiene una sezione iniziale `[CONTESTO DALLO SPEZZONE PRECEDENTE ...]`, usala ESCLUSIVAMENTE per capire il filo delle frasi troncate a metà all'inizio della trascrizione attuale e per mantenere coerenti i nomi dei partecipanti ('attendees') e la categoria ('context_type') già identificati nello spezzone precedente (Context Priming continuato).
+   - DIVIETO ASSOLUTO DI DUPLICAZIONE: non estrarre in 'promises', 'tasks', 'shopping_list', 'location_triggers', 'calendar_events', 'credentials' o 'amazon_links' elementi presenti SOLO nel contesto precedente (sono già stati estratti nello spezzone prima). Estrai soltanto ciò che emerge, viene confermato o si conclude nella TRASCRIZIONE ATTUALE.
+
 Rispondi ESCLUSIVAMENTE con l'oggetto JSON formattato. Niente saluti, niente markdown introduttivo, solo il JSON."""
 
 
@@ -276,17 +293,220 @@ def check_ollama_status(host=DEFAULT_OLLAMA_HOST):
         return False, []
 
 
-def query_ollama_structured(prompt_text, model=DEFAULT_MODEL, host=DEFAULT_OLLAMA_HOST, timeout=DEFAULT_TIMEOUT):
+_REC_TS_RE = re.compile(r"(?:^|_)R(\d{8})_(\d{6})(?:$|[._])")
+_DURATION_LINE_RE = re.compile(r"Durata totale\s*:\s*(\d+:\d+(?::\d+)?)")
+_SEGMENT_TS_RE = re.compile(r"^\[(\d+:\d+(?::\d+)?)\s*->\s*(\d+:\d+(?::\d+)?)\]")
+
+
+def parse_recording_start_dt(name_or_text):
+    """Estrae la data/ora reale di inizio registrazione da nomi tipo R20261124_190622(.mp3)."""
+    if not name_or_text:
+        return None
+    m = _REC_TS_RE.search(str(name_or_text))
+    if not m:
+        return None
+    try:
+        return datetime.strptime(f"{m.group(1)}{m.group(2)}", "%Y%m%d%H%M%S")
+    except ValueError:
+        return None
+
+
+def parse_duration_str(dur_str):
+    """Converte una stringa MM:SS o HH:MM:SS in secondi interi."""
+    if not dur_str:
+        return 0
+    parts = [int(p) for p in str(dur_str).strip().split(":")]
+    if len(parts) == 2:
+        return parts[0] * 60 + parts[1]
+    if len(parts) == 3:
+        return parts[0] * 3600 + parts[1] * 60 + parts[2]
+    return 0
+
+
+def parse_transcript_duration_sec(transcript_path):
+    """Legge la durata totale dall'intestazione di trascrizione.txt (fallback: ultimo timestamp dialogo)."""
+    last_end_sec = 0
+    try:
+        with open(transcript_path, "r", encoding="utf-8", errors="replace") as f:
+            for idx, raw_line in enumerate(f):
+                line = raw_line.strip()
+                if idx < 20:
+                    m = _DURATION_LINE_RE.search(line)
+                    if m:
+                        return parse_duration_str(m.group(1))
+                m_seg = _SEGMENT_TS_RE.match(line)
+                if m_seg:
+                    last_end_sec = parse_duration_str(m_seg.group(2))
+    except OSError:
+        return 0
+    return last_end_sec
+
+
+def extract_transcript_tail(transcript_path, max_chars=MAX_PREV_TAIL_CHARS, max_lines=MAX_PREV_TAIL_LINES):
+    """Estrae le ultime righe utili del dialogo da una trascrizione (escludendo header e righe vuote)."""
+    dialog_lines = []
+    try:
+        with open(transcript_path, "r", encoding="utf-8", errors="replace") as f:
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line:
+                    continue
+                if line.startswith(("===", "---", "🎙", "📁", "⏱", "🗣")):
+                    continue
+                dialog_lines.append(line)
+    except OSError:
+        return []
+
+    selected = []
+    total_chars = 0
+    for line in reversed(dialog_lines):
+        if len(selected) >= max_lines:
+            break
+        line_cost = len(line) + (1 if selected else 0)
+        if selected and total_chars + line_cost > max_chars:
+            break
+        if not selected and len(line) > max_chars:
+            selected.append(line[-max_chars:])
+            total_chars = max_chars
+            break
+        selected.append(line)
+        total_chars += line_cost
+    selected.reverse()
+    return selected
+
+
+def find_previous_contiguous_chunk(file_path, current_transcript_text="", max_gap_sec=DEFAULT_CONTINUITY_MAX_GAP_SEC):
+    """Individua l'eventuale spezzone precedente contiguo (taglio automatico PART:2 / registrazione consecutiva)."""
+    file_path = Path(file_path)
+    curr_folder = file_path.parent
+    archive_dir = curr_folder.parent
+    curr_start = parse_recording_start_dt(curr_folder.name)
+    if curr_start is None and current_transcript_text:
+        for line in current_transcript_text.splitlines()[:10]:
+            if "File originale:" in line:
+                curr_start = parse_recording_start_dt(line)
+                if curr_start is not None:
+                    break
+    if curr_start is None or not archive_dir.exists():
+        return None
+
+    best_candidate = None
+    best_sort_metric = None
+    for cand_folder in archive_dir.iterdir():
+        if not cand_folder.is_dir() or cand_folder == curr_folder:
+            continue
+        cand_txt = cand_folder / "trascrizione.txt"
+        if not cand_txt.exists():
+            continue
+        cand_start = parse_recording_start_dt(cand_folder.name)
+        if cand_start is None or cand_start >= curr_start:
+            continue
+        # Non aprire trascrizioni più vecchie di 4 ore rispetto allo spezzone corrente
+        if (curr_start - cand_start).total_seconds() > 14400:
+            continue
+
+        cand_dur = parse_transcript_duration_sec(cand_txt)
+        if cand_dur <= 0:
+            continue
+        cand_end = cand_start + timedelta(seconds=cand_dur)
+        gap_sec = (curr_start - cand_end).total_seconds()
+        if -10 <= gap_sec <= max_gap_sec:
+            metric = (abs(gap_sec), -cand_start.timestamp())
+            if best_sort_metric is None or metric < best_sort_metric:
+                best_sort_metric = metric
+                best_candidate = (cand_folder, cand_txt, int(round(gap_sec)))
+
+    if best_candidate is None:
+        return None
+
+    prev_folder, prev_txt, gap_sec = best_candidate
+    title = ""
+    context_type = ""
+    attendees = []
+    summary = ""
+
+    prev_json = prev_folder / "analisi.json"
+    if prev_json.exists():
+        try:
+            with open(prev_json, "r", encoding="utf-8") as f:
+                prev_data = json.load(f)
+            if isinstance(prev_data, dict):
+                title = str(prev_data.get("title", "")).strip()
+                context_type = str(prev_data.get("context_type", "")).strip()
+                raw_att = prev_data.get("attendees", [])
+                if isinstance(raw_att, list):
+                    attendees = [str(a).strip() for a in raw_att if str(a).strip()][:15]
+                raw_sum = str(prev_data.get("executive_summary", "")).strip()
+                if len(raw_sum) > MAX_PREV_SUMMARY_CHARS:
+                    summary = raw_sum[:MAX_PREV_SUMMARY_CHARS].rsplit(" ", 1)[0] + "..."
+                else:
+                    summary = raw_sum
+        except Exception:
+            pass
+
+    tail_char_budget = 600 if len(current_transcript_text) > 40000 else MAX_PREV_TAIL_CHARS
+    tail_lines = extract_transcript_tail(prev_txt, max_chars=tail_char_budget, max_lines=MAX_PREV_TAIL_LINES)
+    if not summary and not tail_lines:
+        return None
+
+    return {
+        "folder_name": prev_folder.name,
+        "gap_seconds": gap_sec,
+        "title": title,
+        "context_type": context_type,
+        "attendees": attendees,
+        "summary": summary,
+        "tail_lines": tail_lines,
+    }
+
+
+def build_user_prompt(transcript_text, prev_context=None):
+    """Costruisce il messaggio user per Ollama includendo l'eventuale ponte dallo spezzone precedente."""
+    if not prev_context:
+        return f"Ecco la trascrizione audio da analizzare:\n\n---\n{transcript_text}\n---"
+
+    ctx_lines = [
+        "[CONTESTO DALLO SPEZZONE PRECEDENTE - SOLO PER COMPRENSIONE, NON DUPLICARE TASK/PROMESSE DA QUI]",
+        f"Spezzone precedente: {prev_context.get('folder_name', '')} (terminato {prev_context.get('gap_seconds', 0)}s prima di questo blocco)",
+    ]
+    if prev_context.get("context_type"):
+        ctx_lines.append(f"Categoria precedente: {prev_context['context_type']}")
+    if prev_context.get("title"):
+        ctx_lines.append(f"Titolo precedente: {prev_context['title']}")
+    if prev_context.get("attendees"):
+        ctx_lines.append(f"Partecipanti noti: {', '.join(prev_context['attendees'])}")
+    if prev_context.get("summary"):
+        ctx_lines.append(f"Sintesi precedente: {prev_context['summary']}")
+    if prev_context.get("tail_lines"):
+        ctx_lines.append("Ultime battute dello spezzone precedente:")
+        ctx_lines.extend(prev_context["tail_lines"])
+    ctx_lines.append("[/CONTESTO DALLO SPEZZONE PRECEDENTE]")
+
+    ctx_block = "\n".join(ctx_lines)
+    return f"{ctx_block}\n\nEcco la TRASCRIZIONE ATTUALE da analizzare:\n\n---\n{transcript_text}\n---"
+
+
+def query_ollama_structured(
+    prompt_text,
+    model=DEFAULT_MODEL,
+    host=DEFAULT_OLLAMA_HOST,
+    timeout=DEFAULT_TIMEOUT,
+    keep_alive=DEFAULT_KEEP_ALIVE,
+    prev_context=None,
+):
     """Invia il testo a Ollama richiedendo Structured Output con JSON Schema."""
     url = f"{host}/api/chat"
+    ka_val = parse_keep_alive(keep_alive)
+    user_content = build_user_prompt(prompt_text, prev_context=prev_context)
     payload = {
         "model": model,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Ecco la trascrizione audio da analizzare:\n\n---\n{prompt_text}\n---"}
+            {"role": "user", "content": user_content}
         ],
         "format": EXTRACTION_SCHEMA,
         "stream": False,
+        "keep_alive": ka_val,
         "options": {
             "temperature": 0.2,
             "num_ctx": DEFAULT_NUM_CTX
@@ -296,7 +516,13 @@ def query_ollama_structured(prompt_text, model=DEFAULT_MODEL, host=DEFAULT_OLLAM
     req_data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=req_data, headers={"Content-Type": "application/json"}, method="POST")
     
-    print(f"[+] Invio a Ollama ({model}) su {host} (timeout={timeout}s)...")
+    if prev_context:
+        print(
+            f"[+] Continuità attiva da '{prev_context['folder_name']}' "
+            f"(stacco {prev_context['gap_seconds']}s, sintesi={'sì' if prev_context.get('summary') else 'no'}, "
+            f"righe_coda={len(prev_context.get('tail_lines', []))})"
+        )
+    print(f"[+] Invio a Ollama ({model}) su {host} (timeout={timeout}s, keep_alive={ka_val})...")
     t0 = time.time()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -321,6 +547,7 @@ def generate_markdown_note(data, original_transcript_path=None):
     tone = data.get("tone_and_mood", "Neutro")
     attendees = data.get("attendees", [])
     tags = data.get("tags", [])
+    continuity = data.get("continuity") if isinstance(data.get("continuity"), dict) else None
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
     
     md = []
@@ -330,6 +557,11 @@ def generate_markdown_note(data, original_transcript_path=None):
     md.append(f"- **Tono & Registro:** *{tone}*")
     if attendees:
         md.append(f"- **Partecipanti Rilevati:** {', '.join(attendees)}")
+    if continuity and continuity.get("previous_folder"):
+        md.append(
+            f"- **Continuazione di:** `{continuity['previous_folder']}` "
+            f"*(stacco: {continuity.get('gap_seconds', 0)}s)*"
+        )
     if tags:
         md.append(f"- **Tag:** {' '.join(tags)}")
     md.append("\n---\n")
@@ -461,7 +693,15 @@ def generate_markdown_note(data, original_transcript_path=None):
     return "\n".join(md)
 
 
-def process_transcription_file(file_path, model=DEFAULT_MODEL, host=DEFAULT_OLLAMA_HOST, timeout=DEFAULT_TIMEOUT):
+def process_transcription_file(
+    file_path,
+    model=DEFAULT_MODEL,
+    host=DEFAULT_OLLAMA_HOST,
+    timeout=DEFAULT_TIMEOUT,
+    keep_alive=DEFAULT_KEEP_ALIVE,
+    enable_continuity=True,
+    max_gap_sec=DEFAULT_CONTINUITY_MAX_GAP_SEC,
+):
     """Elabora un singolo file di trascrizione, interroga Ollama e scrive i file di output."""
     file_path = Path(file_path)
     if not file_path.exists():
@@ -483,8 +723,31 @@ def process_transcription_file(file_path, model=DEFAULT_MODEL, host=DEFAULT_OLLA
     json_output_path = target_dir / "analisi.json"
     md_output_path = target_dir / "appunto.md"
     
+    prev_context = None
+    if enable_continuity:
+        prev_context = find_previous_contiguous_chunk(
+            file_path,
+            current_transcript_text=transcript_text,
+            max_gap_sec=max_gap_sec,
+        )
+
     # Chiamata Ollama
-    result_json = query_ollama_structured(transcript_text, model=model, host=host, timeout=timeout)
+    result_json = query_ollama_structured(
+        transcript_text,
+        model=model,
+        host=host,
+        timeout=timeout,
+        keep_alive=keep_alive,
+        prev_context=prev_context,
+    )
+
+    if prev_context and isinstance(result_json, dict):
+        result_json["continuity"] = {
+            "previous_folder": prev_context["folder_name"],
+            "gap_seconds": prev_context["gap_seconds"],
+            "used_prev_summary": bool(prev_context.get("summary")),
+            "used_prev_tail": bool(prev_context.get("tail_lines")),
+        }
     
     # Salvataggio analisi.json
     with open(json_output_path, "w", encoding="utf-8") as f:
@@ -511,6 +774,9 @@ def main():
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Modello Ollama da usare (default: {DEFAULT_MODEL})")
     parser.add_argument("--host", default=DEFAULT_OLLAMA_HOST, help=f"Host Ollama (default: {DEFAULT_OLLAMA_HOST})")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help=f"Timeout richiesta HTTP in secondi (default: {DEFAULT_TIMEOUT}s)")
+    parser.add_argument("--keep-alive", default=DEFAULT_KEEP_ALIVE, help=f"Durata modello/cache in RAM dopo la risposta (default: {DEFAULT_KEEP_ALIVE})")
+    parser.add_argument("--no-continuity", action="store_true", help="Disabilita il collegamento automatico allo spezzone precedente contiguo")
+    parser.add_argument("--max-gap", type=int, default=DEFAULT_CONTINUITY_MAX_GAP_SEC, help=f"Stacco massimo in secondi per collegare due spezzoni consecutivi (default: {DEFAULT_CONTINUITY_MAX_GAP_SEC}s)")
     parser.add_argument("--check", action="store_true", help="Verifica solo la connessione a Ollama e i modelli disponibili")
     args = parser.parse_args()
     args.host = normalize_ollama_host(args.host)
@@ -561,10 +827,27 @@ def main():
         if not txt_files:
             print(f"[-] Nessun file 'trascrizione.txt' trovato dentro la directory {target_path}")
             sys.exit(1)
+        txt_files.sort(key=lambda p: (parse_recording_start_dt(p.parent.name) or datetime.max, p.parent.name))
         for tf in txt_files:
-            process_transcription_file(tf, model=chosen_model, host=args.host, timeout=args.timeout)
+            process_transcription_file(
+                tf,
+                model=chosen_model,
+                host=args.host,
+                timeout=args.timeout,
+                keep_alive=args.keep_alive,
+                enable_continuity=not args.no_continuity,
+                max_gap_sec=args.max_gap,
+            )
     else:
-        process_transcription_file(target_path, model=chosen_model, host=args.host, timeout=args.timeout)
+        process_transcription_file(
+            target_path,
+            model=chosen_model,
+            host=args.host,
+            timeout=args.timeout,
+            keep_alive=args.keep_alive,
+            enable_continuity=not args.no_continuity,
+            max_gap_sec=args.max_gap,
+        )
         
     print("\n[+] Elaborazione completata con successo!")
 

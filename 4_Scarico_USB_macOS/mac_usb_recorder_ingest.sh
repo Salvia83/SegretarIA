@@ -32,10 +32,16 @@ for VOL in /Volumes/*; do
             fi
         done
 
-        # Aggiorna l'orologio interno in MRECSET.txt (formato TIME:HH:MM YYYY/MM/DD)
+        # Aggiorna l'orologio interno e forza i tagli a 20 minuti (PART:2) in MRECSET.txt
         if [ -f "$VOL/MRECSET.txt" ]; then
             NOW_TIME=$(date '+%H:%M %Y/%m/%d')
-            sed -i '' "s|^TIME:.*|TIME:${NOW_TIME}|" "$VOL/MRECSET.txt"
+            CR=$(printf '\r')
+            sed -i '' "s|^TIME:.*|TIME:${NOW_TIME}${CR}|" "$VOL/MRECSET.txt"
+            if grep -q "^PART:" "$VOL/MRECSET.txt"; then
+                sed -i '' "s|^PART:.*|PART:2${CR}|" "$VOL/MRECSET.txt"
+            else
+                printf 'PART:2\r\n' >> "$VOL/MRECSET.txt"
+            fi
         fi
 
         sync

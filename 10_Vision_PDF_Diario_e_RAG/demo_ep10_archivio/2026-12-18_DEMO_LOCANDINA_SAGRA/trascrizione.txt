@@ -1,0 +1,16 @@
+================================================================
+📸 CONTENUTO VISIVO ANALIZZATO (VISION + OCR — qwen3.5:9b)
+================================================================
+📁 File originale : demo_locandina_sagra.jpg
+🕒 Data acquisizione : 2026-12-18 11:20:00
+🏷️ Categoria visiva : LOCANDINA_EVENTO
+================================================================
+
+[DESCRIZIONE VISIVA]
+Locandina evento enogastronomico con titolo rosso e bordatura tradizionale.
+
+[TESTO ESTRATTO (OCR)]
+SAGRA DELLA SALAMELLA & VINI D'OLTREPO'
+QUANDO: Sabato 19 Dicembre 2026, dalle ore 19:30 alle 23:30
+DOVE: Piazza Castello, Stradella (PV)
+INGRESSO LIBERO - Stand coperti e riscaldati, degustazione vini locali e musica dal vivo.

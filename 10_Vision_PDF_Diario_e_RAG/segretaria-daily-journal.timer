@@ -1,0 +1,11 @@
+[Unit]
+Description=Esegui SegretarIA Daily Journal alle 08:30 e alle 23:50
+
+[Timer]
+OnCalendar=*-*-* 08:30:00
+OnCalendar=*-*-* 23:50:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

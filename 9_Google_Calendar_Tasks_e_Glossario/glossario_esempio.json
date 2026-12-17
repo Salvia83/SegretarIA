@@ -1,0 +1,20 @@
+{
+  "terms": [
+    "SegretarIA",
+    "Proxmox",
+    "Syncthing",
+    "Home Assistant",
+    "SolarTech Italia",
+    "FRITZ!Box"
+  ],
+  "replacements": {
+    "prosmox": "Proxmox",
+    "sintin": "Syncthing",
+    "solartec": "SolarTech Italia",
+    "fritz box": "FRITZ!Box"
+  },
+  "notes": {
+    "SolarTech Italia": "Azienda partner impianti fotovoltaici",
+    "SegretarIA": "Nome del progetto locale"
+  }
+}

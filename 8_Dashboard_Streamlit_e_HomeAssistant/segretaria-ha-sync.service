@@ -1,0 +1,12 @@
+[Unit]
+Description=SegretarIA - Sync Automatico verso Home Assistant (Episodio 8)
+After=network-online.target syncthing@root.service
+Wants=network-online.target
+ConditionPathExists=/root/.config/segretaria/ha.env
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/SegretarIA/scripts
+ExecStart=/usr/bin/python3 /root/SegretarIA/scripts/segretaria_ha_sync.py
+StandardOutput=journal
+StandardError=journal

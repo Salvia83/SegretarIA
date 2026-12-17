@@ -1,0 +1,12 @@
+[Unit]
+Description=SegretarIA Daily Journal Collector (Home Assistant + Google Calendar + Open-Meteo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/SegretarIA/scripts
+ExecStart=/root/segretaria_ui_env/bin/python3 /root/SegretarIA/scripts/segretaria_daily_journal.py --days-back 2
+Nice=10
+StandardOutput=journal
+StandardError=journal

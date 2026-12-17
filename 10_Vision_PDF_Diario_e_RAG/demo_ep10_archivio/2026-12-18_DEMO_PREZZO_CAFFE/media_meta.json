@@ -1,0 +1,19 @@
+{
+  "source_type": "image",
+  "original_filename": "demo_prezzo_caffe.jpg",
+  "capture_datetime": "2026-12-18 16:40:00",
+  "capture_source": "exif",
+  "vision_model": "qwen3.5:9b",
+  "vision_category": "PRODOTTO_SCAFFALE",
+  "vision_title": "Lavazza Qualita Oro 2x250g - Coop Stradella",
+  "price_entry": {
+    "product_name": "Lavazza Qualita Oro (Caffe macinato)",
+    "brand": "Lavazza",
+    "price_eur": "6,49",
+    "unit_price": "12,98 €/kg",
+    "quantity_size": "2 x 250g (500g)",
+    "store_name": "Coop Stradella",
+    "city": "Stradella",
+    "notes": "Offerta reparto colazione valida fino al 31/12/2026"
+  }
+}

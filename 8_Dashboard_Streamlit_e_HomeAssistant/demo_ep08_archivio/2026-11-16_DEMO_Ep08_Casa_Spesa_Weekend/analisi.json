@@ -1,0 +1,70 @@
+{
+  "context_type": "MEMO_PERSONALE",
+  "title": "Appunto Vocale Casa, Spesa Weekend e Filtro Aspirapolvere",
+  "executive_summary": "Promemoria personale registrato in auto: acquisti alimentari per il weekend, manutenzione ordinaria laboratorio con cambio filtro aspirapolvere e verifica pressione caldaia con l'idraulico.",
+  "tone_and_mood": "Rilassato e organizzato",
+  "attendees": [
+    "Luca"
+  ],
+  "context_sections": {
+    "manutenzione_casa": "Controllare pressione circuito caldaia prima del freddo e sostituire il filtro dell'aspirapolvere ciclonico.",
+    "spesa_weekend": "Scorta caffè in grani e latte per la colazione."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Memo Casa & Weekend))\n    Supermercato\n      Caffè in grani 1 kg\n      Latte 4 litri\n    Casa & Garage\n      Ricarica batterie trapano\n      Pressione caldaia\n    Ordini Online\n      Filtro aspirapolvere",
+  "promises": [
+    {
+      "to_whom": "Famiglia / Casa",
+      "commitment": "Chiamare l'idraulico per fissare il controllo pressione della caldaia",
+      "deadline": "Domani mattina"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "Pulire filtro e svuotare serbatoio robot lavapavimenti",
+      "priority": "bassa",
+      "assignee": "Luca",
+      "due_date": "Sabato pomeriggio"
+    }
+  ],
+  "shopping_list": [
+    {
+      "item": "Caffè in grani torrefazione media",
+      "quantity": "1 kg",
+      "category": "supermercato"
+    },
+    {
+      "item": "Latte parzialmente scremato",
+      "quantity": "4 litri",
+      "category": "supermercato"
+    }
+  ],
+  "location_triggers": [
+    {
+      "task": "Mettere in carica le batterie del trapano in garage",
+      "location": "casa",
+      "condition": "arrive",
+      "category": "micro"
+    }
+  ],
+  "calendar_events": [
+    {
+      "title": "Manutenzione ordinaria caldaia e filtro laboratorio",
+      "datetime_text": "Giovedì 19 Novembre 2026 ore 10:00",
+      "location": "Casa",
+      "description": "Verifica annuale circuito riscaldamento."
+    }
+  ],
+  "credentials": [],
+  "tags": [
+    "#casa",
+    "#spesa",
+    "#manutenzione"
+  ],
+  "amazon_links": [
+    {
+      "search_query": "filtro HEPA ricambio aspirapolvere ciclonico",
+      "reason": "Sostituzione periodica filtro laboratorio"
+    }
+  ],
+  "prompt_per_antigravity": ""
+}

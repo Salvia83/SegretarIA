@@ -1,0 +1,19 @@
+======================================================================
+🎙️ SEGRETARIA - TRASCRIZIONE AUDIO LOCALE & RICONOSCIMENTO VOCALE
+======================================================================
+📁 File originale: R20261201_142001.mp3
+⏱️ Durata totale : 08:15
+🗣️ Tempo parlato  : 07:20
+----------------------------------------------------------------------
+📊 BILANCIO DEI PARTECIPANTI (% TEMPO PARLATO):
+  • Marco           : 04:10 ( 56.8%)  [███████████░░░░░░░░░]
+  • Luca            : 03:10 ( 43.2%)  [████████░░░░░░░░░░░░]
+======================================================================
+
+📝 TRASCRIZIONE DETTAGLIATA:
+
+[00:00 -> 00:34] [Marco]: ...da 15 kWh modulare, così se tra due anni vuoi espandere non devi cambiare tutto l'inverter ibrido.
+
+[00:35 -> 01:28] [Luca]: Ottima idea, allora confermiamo la batteria modulare da 15 kWh nel preventivo e aggiorniamo i cavi di collegamento verso il quadro principale.
+
+[06:40 -> 07:45] [Luca]: Perfetto Marco, ci vediamo quindi direttamente martedì prossimo come detto prima. Buon lavoro!

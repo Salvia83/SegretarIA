@@ -1,0 +1,42 @@
+{
+  "context_type": "MEETING_LAVORO",
+  "title": "Riunione Tecnica SolarTech Italia: Dettagli Batteria Modulare (continuazione)",
+  "executive_summary": "Proseguimento della riunione tecnica con Marco: scelta confermata per una batteria modulare da 15 kWh compatibile con future espansioni dell'inverter ibrido.",
+  "tone_and_mood": "Professionale e collaborativo",
+  "attendees": [
+    "Luca",
+    "Marco (SolarTech Italia)"
+  ],
+  "context_sections": {
+    "decisioni_prese": "Confermata batteria di accumulo modulare da 15 kWh nel preventivo.",
+    "problemi_aperti": "Nessun nuovo blocco critico rilevato in questo spezzone.",
+    "prossimi_passi": "Aggiornamento sezione cavi verso il quadro principale nel preventivo."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Batteria 15 kWh - Continua))\n    Accumulo\n      Modulare 15 kWh\n      Espandibile senza cambio inverter\n    Impianto\n      Aggiornare cavi quadro",
+  "promises": [],
+  "tasks": [
+    {
+      "task": "Confermare batteria modulare da 15 kWh e sezione cavi quadro nel preventivo",
+      "assignee": "Luca",
+      "priority": "media",
+      "due_date": "2026-12-08"
+    }
+  ],
+  "shopping_list": [],
+  "location_triggers": [],
+  "calendar_events": [],
+  "credentials": [],
+  "tags": [
+    "#lavoro",
+    "#fotovoltaico",
+    "#demo"
+  ],
+  "amazon_links": [],
+  "prompt_per_antigravity": "",
+  "continuity": {
+    "previous_folder": "2026-12-01_R20261201_140000",
+    "gap_seconds": 1,
+    "used_prev_summary": true,
+    "used_prev_tail": true
+  }
+}

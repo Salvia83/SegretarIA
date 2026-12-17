@@ -1,0 +1,90 @@
+{
+  "context_type": "MEETING_LAVORO",
+  "title": "Sopralluogo Cantiere Solare Via Roma - Stato Lavori e Inverter",
+  "executive_summary": "Riunione operativa al cantiere fotovoltaico di Via Roma con Matteo, Ciccio e l'ing. Giulia. Definiti gli acquisti urgenti per il fissaggio cavi sul tetto, fissato il collaudo ufficiale con il perito e registrate le credenziali Wi-Fi provvisorie dell'inverter.",
+  "tone_and_mood": "Operativo e collaborativo",
+  "attendees": [
+    "Luca",
+    "Matteo",
+    "Ciccio",
+    "Ing. Giulia"
+  ],
+  "context_sections": {
+    "punti_chiave": "Struttura staffe sul tetto quasi completata; mancano fascette UV e nastro autoagglomerante per sigillare i connettori MC4. Prima del collaudo va completata la verifica di isolamento di stringa e scaricati i certificati CE dei moduli.",
+    "decisioni_prese": "Collaudo con il perito fissato per martedì 17 novembre alle 15:30 al cantiere di Via Roma."
+  },
+  "mindmap_mermaid": "mindmap\n  root((Cantiere Via Roma))\n    Materiale Urgente\n      Fascette UV 2 conf.\n      Nastro autoagglomerante 3 rotoli\n    Impegni & Collaudo\n      Scheda inverter a Matteo\n      Isolamento stringa lunedì 08:30\n      Perito martedì 17 nov 15:30\n    Accessi & Casa\n      Wi-Fi Cantiere_Solare\n      Contatore scambio a casa",
+  "promises": [
+    {
+      "to_whom": "Matteo",
+      "commitment": "Inviare via mail la scheda tecnica del nuovo inverter ibrido e il computo metrico aggiornato con i prezzi scontati",
+      "deadline": "Entro domani sera alle 19:00"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "Eseguire prova di isolamento di stringa e preparare report pre-collaudo",
+      "priority": "alta",
+      "assignee": "Ciccio",
+      "due_date": "Lunedì 08:30"
+    },
+    {
+      "task": "Scaricare certificati CE dei moduli dal portale produttore",
+      "priority": "media",
+      "assignee": "Ing. Giulia",
+      "due_date": "Prima del 17 Novembre"
+    }
+  ],
+  "shopping_list": [
+    {
+      "item": "Fascette da elettricista resistenti UV",
+      "quantity": "2 confezioni",
+      "category": "ferramenta"
+    },
+    {
+      "item": "Nastro isolante autoagglomerante per MC4",
+      "quantity": "3 rotoli",
+      "category": "ferramenta"
+    }
+  ],
+  "location_triggers": [
+    {
+      "task": "Controllare il contatore di scambio sul posto e verificare la potenza impegnata sul display",
+      "location": "casa",
+      "condition": "arrive",
+      "category": "micro"
+    }
+  ],
+  "calendar_events": [
+    {
+      "title": "Sopralluogo collaudo perito e firma verbale",
+      "datetime_text": "Martedì 17 Novembre 2026 ore 15:30",
+      "location": "Cantiere Via Roma",
+      "description": "Incontro con Matteo, Ciccio, Ing. Giulia e perito tecnico."
+    }
+  ],
+  "credentials": [
+    {
+      "service_or_device": "Wi-Fi Provvisorio Inverter Cantiere",
+      "username": "Cantiere_Solare",
+      "password_or_pin": "SoleEnergia2026!",
+      "notes": "Monitoraggio remoto cantiere Via Roma"
+    }
+  ],
+  "tags": [
+    "#lavoro",
+    "#fotovoltaico",
+    "#cantiere"
+  ],
+  "amazon_links": [
+    {
+      "search_query": "fascette nylon nere resistenti UV 300mm",
+      "reason": "Scorta rapida per fissaggio cavi stringa su tetto"
+    },
+    {
+      "search_query": "nastro autoagglomerante impermeabile connettori MC4",
+      "reason": "Sigillatura esterna connettori fotovoltaici"
+    }
+  ],
+  "prompt_per_antigravity": "Crea uno script Python per SegretarIA che 2 ore prima di ogni evento presente in calendar_events controlli il meteo tramite API aperta e invii su Telegram una notifica con il riepilogo meteo e un pulsante inline per aprire Google Maps sull'indirizzo dell'evento."
+}

@@ -43,13 +43,18 @@ function Process-RecorderDrive {
                 }
             }
 
-            # Aggiorna l'ora esatta dentro MRECSET.txt (in formato ASCII puro per il microchip)
+            # Aggiorna l'ora esatta e forza i tagli a 20 minuti (PART:2) dentro MRECSET.txt
             if (Test-Path $ConfigFile) {
                 $NowTime = (Get-Date).ToString("HH:mm yyyy/MM/dd")
                 $RawText = [System.IO.File]::ReadAllText($ConfigFile)
-                $UpdatedText = $RawText -replace "(?m)^TIME:.*$", "TIME:$NowTime"
+                $UpdatedText = $RawText -replace "(?m)^TIME:[^\r\n]*", "TIME:$NowTime"
+                if ($UpdatedText -match "(?m)^PART:") {
+                    $UpdatedText = $UpdatedText -replace "(?m)^PART:[^\r\n]*", "PART:2"
+                } else {
+                    $UpdatedText = $UpdatedText.TrimEnd("`r", "`n") + "`r`nPART:2`r`n"
+                }
                 [System.IO.File]::WriteAllText($ConfigFile, $UpdatedText, [System.Text.Encoding]::ASCII)
-                Write-Host "Orologio MRECSET.txt aggiornato a: TIME:$NowTime" -ForegroundColor Yellow
+                Write-Host "MRECSET.txt aggiornato: TIME:$NowTime | PART:2 (20 min)" -ForegroundColor Yellow
             }
 
             # Espulsione sicura della chiavetta da Windows

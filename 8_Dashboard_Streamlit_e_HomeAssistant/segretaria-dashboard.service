@@ -1,0 +1,14 @@
+[Unit]
+Description=SegretarIA - Dashboard Web Streamlit H24 (Episodio 8)
+After=network-online.target syncthing@root.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/SegretarIA/scripts
+ExecStart=/root/segretaria_ui_env/bin/streamlit run /root/SegretarIA/scripts/segretaria_dashboard.py --server.address 0.0.0.0 --server.port 8501 --server.headless true --browser.gatherUsageStats false
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

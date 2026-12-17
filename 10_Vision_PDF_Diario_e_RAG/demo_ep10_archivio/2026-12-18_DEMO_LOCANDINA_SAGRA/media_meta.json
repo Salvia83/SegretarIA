@@ -1,0 +1,9 @@
+{
+  "source_type": "image",
+  "original_filename": "demo_locandina_sagra.jpg",
+  "capture_datetime": "2026-12-18 11:20:00",
+  "capture_source": "demo_ep10",
+  "vision_model": "qwen3.5:9b",
+  "vision_category": "LOCANDINA_EVENTO",
+  "vision_title": "Sagra della Salamella & Vini d'Oltrepo'"
+}

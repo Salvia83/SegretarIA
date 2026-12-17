@@ -1,0 +1,13 @@
+================================================================
+📸 CONTENUTO VISIVO ANALIZZATO (VISION + OCR — qwen3.5:9b)
+================================================================
+📁 File originale : demo_prezzo_caffe.jpg
+🕒 Data acquisizione : 2026-12-18 16:40:00 (exif)
+🏷️ Categoria visiva : PRODOTTO_SCAFFALE
+📍 Luogo da GPS EXIF: Coop Stradella, Stradella, Italia
+================================================================
+
+[TESTO ESTRATTO (OCR)]
+OFFERTA SUPERMERCATO COOP STRADELLA
+LAVAZZA Qualita Oro - Caffe macinato 2 x 250g (500g)
+Prezzo: € 6,49 | 12,98 €/kg | Valido fino al 31/12/2026

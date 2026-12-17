@@ -1,0 +1,14 @@
+================================================================
+📄 DOCUMENTO PDF ESTRATTO (Modalità: native | Pagine: 1)
+================================================================
+📁 File originale : demo_preventivo_fotovoltaico.pdf
+🕒 Data documento : 2026-12-18 14:15:00
+================================================================
+
+PREVENTIVO IMPIANTO FOTOVOLTAICO 6 kWp + ACCUMULO 10 kWh
+Fornitore: SolarTech Italia Srl — Rif. OFF-2026-1218
+- 14 moduli fotovoltaici monocristallini 435 Wp (6,09 kWp)
+- Inverter ibrido trifase con backup + Batteria accumulo 10 kWh
+Totale chiavi in mano: EUR 11.400 IVA inclusa
+Garanzia inverter e batteria: 10 anni — Offerta valida fino al 31/12/2026
+Referente tecnico: Ing. Marco Rinaldi — Consegna prevista in 3 settimane.

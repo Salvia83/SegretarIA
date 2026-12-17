@@ -1,0 +1,10 @@
+[Unit]
+Description=SegretarIA - Timer Domenicale Controllo & Avviso Spazio Audio (1 Anno)
+
+[Timer]
+OnCalendar=Sun *-*-* 04:30:00
+Persistent=true
+Unit=segretaria-cleanup-30gg.service
+
+[Install]
+WantedBy=timers.target

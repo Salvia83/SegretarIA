@@ -1,0 +1,14 @@
+[Unit]
+Description=SegretarIA - Daemon MQTT Telemetria Hardware & Pipeline per Home Assistant (Proxmox Host)
+After=network-online.target pve-cluster.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/segretaria-ha-mqtt
+ExecStart=/usr/bin/python3 /usr/local/sbin/dell_segretaria_mqtt.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

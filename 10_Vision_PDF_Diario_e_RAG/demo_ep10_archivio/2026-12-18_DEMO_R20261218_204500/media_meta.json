@@ -1,0 +1,26 @@
+{
+  "source_type": "audio_photo_fused",
+  "capture_datetime": "2026-12-18 20:45:00",
+  "fused_photos": [
+    {
+      "filename": "demo_vino_barolo.jpg",
+      "capture_datetime": "2026-12-18 20:46:15",
+      "vision_category": "ETICHETTA_VINO",
+      "vision_title": "Barolo DOCG Riserva 2019 - Cantina Bricco delle Vigne"
+    }
+  ],
+  "wine_entry": {
+    "wine_name": "Barolo Riserva",
+    "producer": "Cantina Bricco delle Vigne",
+    "vintage": "2019",
+    "appellation": "Barolo DOCG",
+    "grape_variety": "Nebbiolo 100%",
+    "region_country": "Piemonte — Italia",
+    "wine_type": "rosso",
+    "alcohol_pct": "14,5% vol",
+    "price_eur": "28 €",
+    "rating_10": "9/10",
+    "pairing": "Brasato al Barolo e formaggi stagionati",
+    "tasting_notes": "Sentori netti di viola appassita, ciliegia sotto spirito e liquirizia; tannino elegante e lunga persistenza."
+  }
+}

@@ -10,6 +10,7 @@ Esegue in sequenza dentro LXC 100 (segretaria-worker):
 """
 
 import os
+import re
 import sys
 import time
 import json
@@ -20,6 +21,8 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime
+
+_REC_TS_RE = re.compile(r"(?:^|_)R(\d{8})_(\d{6})(?:$|[._])")
 
 INPUT_DIR = Path("/root/SegretarIA/1_Input")
 ARCHIVE_DIR = Path("/root/SegretarIA/2_Archivio")
@@ -171,15 +174,28 @@ def find_pending_inputs(input_dir=INPUT_DIR):
     return files
 
 
+def _recording_sort_key(txt_path):
+    """Ordina le trascrizioni per data/ora reale di registrazione (per continuità tra spezzoni)."""
+    folder_name = txt_path.parent.name
+    m = _REC_TS_RE.search(folder_name)
+    if m:
+        try:
+            return (datetime.strptime(f"{m.group(1)}{m.group(2)}", "%Y%m%d%H%M%S"), folder_name)
+        except ValueError:
+            pass
+    return (datetime.max, folder_name)
+
+
 def find_pending_extractions(archive_dir=ARCHIVE_DIR):
     """Trova ogni trascrizione.txt in 2_Archivio che non ha ancora analisi.json o appunto.md."""
     if not archive_dir.exists():
         return []
     pending = []
-    for txt in sorted(archive_dir.glob("*/trascrizione.txt")):
+    for txt in archive_dir.glob("*/trascrizione.txt"):
         folder = txt.parent
         if not (folder / "analisi.json").exists() or not (folder / "appunto.md").exists():
             pending.append(txt)
+    pending.sort(key=_recording_sort_key)
     return pending
 
 
