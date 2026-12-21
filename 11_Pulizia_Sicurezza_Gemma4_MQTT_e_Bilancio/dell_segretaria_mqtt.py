@@ -262,14 +262,14 @@ def get_pipeline_live_detail() -> tuple[str, str | None]:
         if "segretaria_vision_ingest.py" in joined:
             node = _node_from_host(_extract_cli_arg(tokens, "--host"))
             model = _extract_cli_arg(tokens, "--vision-model", "--model") or (
-                "gemma4:31b" if node == "Trooper" else "gemma4:26b"
+                "nemotron-3.5-super" if node == "Trooper" else "gemma4:26b"
             )
             return f"Vision OCR ({node})", f"{node} ({model}) — In corso"
     for joined, tokens in proc_tokens:
         if "segretaria_extract_ollama.py" in joined:
             node = _node_from_host(_extract_cli_arg(tokens, "--host"))
             model = _extract_cli_arg(tokens, "--model") or (
-                "gemma4:31b" if node == "Trooper" else "gemma4:26b"
+                "nemotron-3.5-super" if node == "Trooper" else "gemma4:26b"
             )
             return f"Analisi Ollama ({node})", f"{node} ({model}) — In corso"
     for joined, _ in proc_tokens:

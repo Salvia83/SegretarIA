@@ -3,7 +3,7 @@
 SegretarIA - Router Ollama a Scalare Orientato alla Qualita' (Episodio 11)
 
 Seleziona automaticamente il miglior nodo Ollama disponibile seguendo una catena
-ordinata per qualita' decrescente (es. Trooper gemma4:31b -> Dell gemma4:26b):
+ordinata per qualita' decrescente (es. Trooper nemotron-3.5-super -> Dell gemma4:26b):
   1. Verifica raggiungibilita' `/api/tags` e presenza del modello configurato
   2. Controlla su Home Assistant (se `HA_URL` e `HA_TOKEN` sono configurati):
      - blocco manuale (`input_boolean.segretaria_blocca_trooper`)
@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 
 DEFAULT_OLLAMA_CHAIN = (
-    "http://192.168.188.115:11434|gemma4:31b|Trooper|remote,"
+    "http://192.168.188.115:11434|nemotron-3.5-super|Trooper|remote,"
     "http://127.0.0.1:11434|gemma4:26b|Dell|local"
 )
 
