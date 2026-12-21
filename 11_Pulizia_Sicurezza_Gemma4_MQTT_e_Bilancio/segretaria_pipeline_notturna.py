@@ -308,6 +308,7 @@ def main():
     parser.add_argument("--step-pause", type=int, default=15, help="Secondi di pausa tra uno step/file e il successivo (default: 15s)")
     parser.add_argument("--grace-seconds", type=int, default=300, help="Secondi extra di attesa prima dello spegnimento (default: 300s = 5 min)")
     parser.add_argument("--skip-sync-wait", action="store_true", help="Salta l'attesa Syncthing")
+    parser.add_argument("--ignore-ha-pause", action="store_true", help="Ignora l'interruttore di pausa notturna su Home Assistant")
     parser.add_argument("--use-router", dest="use_router", action="store_true", help="Usa il router Ollama a scalare (Trooper -> Dell)")
     parser.add_argument("--no-router", dest="use_router", action="store_false", help="Disabilita il router remoto e usa Ollama locale")
     parser.set_defaults(use_router=True)
@@ -332,6 +333,32 @@ def main():
     log("=================================================================")
     if router_active:
         log("[*] Router Ollama a scalare attivo (priorita' qualita': Trooper -> Dell).")
+
+    # Controllo interruttore permanente Pausa Elaborazione Notturna su Home Assistant
+    if not args.ignore_ha_pause and ollama_router is not None:
+        paused, pause_entity, pause_reason = ollama_router.is_ha_night_pause_enabled()
+        if paused:
+            pause_wait = max(0, int(args.grace_seconds))
+            if args.dry_run:
+                log(
+                    f"[DRY-RUN] ⏸️ Pausa notturna attiva ({pause_reason}): "
+                    f"salterei tutte le elaborazioni e attenderei {pause_wait}s prima dello spegnimento."
+                )
+            else:
+                log(f"⏸️ Pausa Elaborazione Notturna ATTIVA su Home Assistant ({pause_entity}=on).")
+                log(
+                    f"[*] Nessuna elaborazione verra' avviata. "
+                    f"Attesa di sicurezza di {pause_wait}s prima dello spegnimento automatico..."
+                )
+                remaining = pause_wait
+                while remaining > 0:
+                    step = min(10, remaining)
+                    time.sleep(step)
+                    remaining -= step
+                log("🏁 PAUSA NOTTURNA COMPLETATA (nessun file elaborato).")
+                return
+        else:
+            log(f"[*] Controllo Pausa Notturna HA: non attiva ({pause_reason}).")
 
     if not args.skip_sync_wait and not args.dry_run:
         wait_for_syncthing("INGRESSO", max_wait_sec=600, grace_sec=args.pre_wait)

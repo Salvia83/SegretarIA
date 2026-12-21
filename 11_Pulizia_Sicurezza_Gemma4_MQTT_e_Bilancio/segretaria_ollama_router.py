@@ -39,6 +39,7 @@ DEFAULT_HA_WEBODM_ENTITIES = (
     "sensor.webodm_stato",
 )
 DEFAULT_HA_BLOCK_ENTITY = "input_boolean.segretaria_blocca_trooper"
+DEFAULT_HA_PAUSE_ENTITY = "input_boolean.segretaria_pausa_notturna"
 DEFAULT_HA_CPU_ENTITY = "sensor.trooper_cpuload"
 DEFAULT_HA_RAM_ENTITY = "sensor.trooper_memoryusage"
 DEFAULT_HA_GPU_ENTITY = "sensor.trooper_gpuload"
@@ -478,6 +479,29 @@ def unload_endpoint(host, model, timeout=10.0):
         return True
     except Exception:
         return False
+
+
+def is_ha_night_pause_enabled(entity_id=None, timeout=2.0):
+    """Restituisce (paused: bool, entity_id: str, reason: str) interrogando l'helper di pausa notturna HA."""
+    file_env = _load_ha_env_defaults()
+    ha_url = _get_env_value("HA_URL", "", file_env=file_env).rstrip("/")
+    ha_token = _get_env_value("HA_TOKEN", "", file_env=file_env)
+    target_entity = entity_id or _get_env_value("SEGRETARIA_HA_PAUSE_ENTITY", DEFAULT_HA_PAUSE_ENTITY, file_env=file_env)
+    if not ha_url or not ha_token:
+        return False, target_entity, "HA non configurato"
+
+    headers = {
+        "Authorization": f"Bearer {ha_token}",
+        "Content-Type": "application/json",
+    }
+    try:
+        data = _http_get_json(f"{ha_url}/api/states/{target_entity}", timeout=timeout, headers=headers)
+        state = str(data.get("state", "")).strip().lower()
+        if state == "on":
+            return True, target_entity, f"Helper HA attivo ({target_entity}=on)"
+        return False, target_entity, f"Helper HA disattivo ({target_entity}={state or 'unknown'})"
+    except Exception as exc:
+        return False, target_entity, f"HA non raggiungibile ({exc})"
 
 
 def main():
